@@ -1,5 +1,16 @@
 .App {
+  margin: 0;
+  padding: 0;
   text-align: center;
+}
+
+
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
 }
 
 .App-logo {
@@ -32,7 +43,91 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
+
+
+
+/* CUSTOM FONTS */
+
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-Thin.ttf');
+  font-weight: 100;
+}
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-ExtraLight.ttf');
+  font-weight: 200;
+}
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-Light.ttf');
+  font-weight: 300;
+
+}
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-Regular.ttf');
+  font-weight: 400;
+
+}
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-Medium.ttf');
+  font-weight: 500;
+
+}
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-SemiBold.ttf');
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-Bold.ttf');
+  font-weight: 700;
+  
+}
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-ExtraBold.ttf');
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: INTER;
+  src: url('/public/fonts/inter/Inter_18pt-Black.ttf');
+  font-weight: 900;
+} 
+
+@font-face {
+  font-family: PlusJakartaSans ;
+  src: url('/public/fonts/PlusJakartaSans/PlusJakartaSans-Medium.ttf');
+  font-weight: 500;
+} 
+
+@font-face {
+  font-family: PlusJakartaSans ;
+  src: url('/public/fonts/PlusJakartaSans/PlusJakartaSans-SemiBold.ttf');
+  font-weight: 600;
+} 
+
+@font-face {
+  font-family: PlusJakartaSans ;
+  src: url('/public/fonts/PlusJakartaSans/PlusJakartaSans-Regular.ttf');
+  font-weight: 400;
+} 
+/* === CUSTOM FONTS ===*/
+
