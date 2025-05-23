@@ -191,6 +191,7 @@ const LoginForm = () => {
                   fullWidth
                   onClick={handleLogin}
                   sx={{
+                     fontFamily: 'PlusJakartaSans' ,
                     fontWeight: 600,
                     fontSize: { xs: '14px', sm: '16px' },
                     height: { xs: '45px', sm: '52px' },
@@ -210,7 +211,7 @@ const LoginForm = () => {
               {/* Divider */}
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, py: 2 }}>
                 <Box sx={{ flex: 1, height: '1px', backgroundColor: '#E0E0E0' }} />
-                <Typography variant="body1" sx={{ fontWeight: 500, fontSize: '16px', color: 'black' }}>
+                <Typography variant="body1" sx={{ fontWeight: 500, fontSize: '16px', color: 'black' , fontFamily: 'PlusJakartaSans' }}>
                   Or
                 </Typography>
                 <Box sx={{ flex: 1, height: '1px', backgroundColor: '#E0E0E0' }} />
@@ -233,6 +234,7 @@ const LoginForm = () => {
                     borderColor: 'black',
                     backgroundColor: 'transparent'
                   }
+                   , fontFamily: 'PlusJakartaSans'  
                 }}
               >
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>
@@ -262,6 +264,7 @@ const LoginForm = () => {
                     borderColor: 'black',
                     backgroundColor: 'transparent'
                   }
+                   , fontFamily: 'PlusJakartaSans'  
                 }}
               >
                 <Box sx={{ display: 'flex', alignItems: 'center' }}>

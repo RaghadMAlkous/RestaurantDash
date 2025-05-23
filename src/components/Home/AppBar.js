@@ -87,7 +87,7 @@ const KitchPlusAppBar = ({ onDrawerToggle, sidebarOpen, isMobile }) => {
                     ) : (
                         <Autocomplete
                             sx={{
-                                width: { xs: '200px', sm: '250px', md: '300px' },
+                                width: { xs: '200px', sm: '200px', md: '250px' },
                                 borderRadius: '8px',
                             }}
                             freeSolo
@@ -128,7 +128,7 @@ const KitchPlusAppBar = ({ onDrawerToggle, sidebarOpen, isMobile }) => {
                                 display: { xs: 'none', sm: 'none', md: 'flex' }, // هذا السطر يخفي الزر عند xs و sm ويظهره من md وما فوق
                                 color: 'white',
                                 height: { xs: 32, sm: 36, md: 40 },
-                                mr: { xs: '6px', sm: '8px', md: '10px' },
+                                mr: { xs: '6px', sm: '8px', md: '0px' },
                                 backgroundColor: '#61677F',
                                 borderRadius: '8px',
                                 fontWeight: 600,
@@ -147,7 +147,6 @@ const KitchPlusAppBar = ({ onDrawerToggle, sidebarOpen, isMobile }) => {
                             sx={{
                                 height: { xs: 30, sm: 36, md: 40 },
                                 alignSelf: 'center',
-                                mx: 1 // إضافة هامش أفقي إذا لزم الأمر
                             }}
                         />
                     )}
