@@ -16,13 +16,13 @@ const ContactInformation = ({ currentStepIndex = 0, onNext, onBack }) => {
         height: { xs: '90%', sm: '100%', md: 740 },
         backgroundColor: '#FFFFFF',
         px: 4,
-        pt: { xs: 6, md: 14.5 },
+        pt: { xs: 4, md: 14.5 },
         pb: { xs: 20, sm: 20, md: 0 },
         display: 'block',
         borderRadius: 2,
         boxShadow: '0px 1px 4px rgba(0,0,0,0.05)',
         position: 'relative',
-        width: { xs: '80%', sm: '90%' },
+        width: { xs: '85%', sm: '90%' },
       }}
     >
       <Stack spacing={2.5}>

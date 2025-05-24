@@ -10,13 +10,14 @@ const BasicInformation = ({ currentStepIndex = 0, onNext, onBack }) => {
         height: { xs: '90%', sm: '100%', md: 740 },
         backgroundColor: '#FFFFFF',
         px: 4,
-        pt: 4.5,
+         pt: {xs:4,md: 4.5},
+        
         pb: 10,
         display: 'block',
         borderRadius: 2,
         boxShadow: '0px 1px 4px rgba(0,0,0,0.05)',
         position: 'relative',
-        width: { xs: '80%', sm: '90%' },
+        width: { xs: '85%', sm: '90%' },
       }}
     >
       <Stack spacing={2.5}>

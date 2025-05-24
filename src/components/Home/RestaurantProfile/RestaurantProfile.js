@@ -106,24 +106,24 @@ const RestaurantProfile = () => {
         <Box>
           <Box sx={{
             display: 'flex', height: '100vh',
- 
+
           }}>
             <Box sx={{
               height: '100vh',
               ml: 3,
               mb: 2,
               width: { md: '30%' },
-                   display: { xs: 'none', sm: 'none', md: 'block' },
-                 overflowY: 'auto',
-                           scrollbarWidth: 'none',
-            '&::-webkit-scrollbar': {
-              display: 'none',
-            },
+              display: { xs: 'none', sm: 'none', md: 'block' },
+              overflowY: 'auto',
+              scrollbarWidth: 'none',
+              '&::-webkit-scrollbar': {
+                display: 'none',
+              },
             }}>
 
               <Box sx={{
                 minHeight: '100%', pb: 15, pt: 3,
-           
+
               }}>
                 <SideProfile
                   currentStepIndex={currentStep}
@@ -136,23 +136,23 @@ const RestaurantProfile = () => {
 
             <Box sx={{
               ml: { xs: 2, md: 3 },
-              
+
               flexGrow: 1,
               height: '100vh',
               pr: { sm: 2, md: 1 },
-          
+
               pt: 3,
               mb: { sm: 20 },
-              width: { md: '60%' },     display: { xs: 'block', sm: 'block', md: 'block' },
-                 overflowY: 'auto',
-                           scrollbarWidth: 'none',
-            '&::-webkit-scrollbar': {
-              display: 'none',
-            },
+              width: { md: '60%' }, display: { xs: 'block', sm: 'block', md: 'block' },
+              overflowY: 'auto',
+              scrollbarWidth: 'none',
+              '&::-webkit-scrollbar': {
+                display: 'none',
+              },
             }}>
               <Box sx={{
-                minHeight: '100%', pb: 18, 
-           
+                minHeight: '100%', pb: 18,
+
               }}>
                 {steps[currentStep]}
               </Box>
