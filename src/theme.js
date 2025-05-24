@@ -1,6 +1,7 @@
 import { createTheme } from '@mui/material/styles';
 
 const theme = createTheme({
+
   breakpoints: {
     values: {
       xs: 0,
@@ -18,6 +19,7 @@ const theme = createTheme({
       main: '#FF914D', // ← اللون الأساسي الجديد
       hover: '#e57f3f'
     },
+
   },
 });
 

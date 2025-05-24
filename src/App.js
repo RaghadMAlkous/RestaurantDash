@@ -1,5 +1,6 @@
 import React from 'react';
 import './App.css';
+
 import { ThemeProvider } from '@mui/material/styles';
 import theme from './theme';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
@@ -23,6 +24,7 @@ import Settings from './components/Home/Settings/Setting';
 function App() {
   return (
     <ThemeProvider theme={theme}>
+
       <Router>
         <Routes>
           <Route path="/" element={<LoginForm />} />
@@ -42,6 +44,7 @@ function App() {
           
         </Routes>
       </Router>
+
     </ThemeProvider>
   );
 }
