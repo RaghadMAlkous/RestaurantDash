@@ -23,22 +23,14 @@ const NoProdectDash = () => {
                     justifyContent: 'space-between',
                     alignItems: { xs: 'flex-start', sm: 'center', md: 'center' },
                     mb: 3,
+                    mt:10,
                     pl: 1,
                     pr: { xs: 1, sm: 3 },
                     flexDirection: { xs: 'column', sm: 'row', md: 'row' },
                     gap: { xs: 2, sm: 0 }
                 }}
             >
-                <Typography
-                    variant="h6"
-                    sx={{
-                        fontWeight: '500',
-                        fontSize: { xs: '20px', sm: '22px', md: '24px' },
-                        color: '#121212'
-                    }}
-                >
-                    Dashboard
-                </Typography>
+         
             </Box>
 
             {/* Empty State Content */}
