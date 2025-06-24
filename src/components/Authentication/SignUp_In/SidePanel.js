@@ -15,12 +15,12 @@ const SidePanel = ({ setMode, mode }) => {
 
     const slides = [
         {
-            image: '/images/waitress3.png',
+            image: '/images/waitress1.png',
             title: "Welcome to our cutting-edge postal application,",
             description: "Welcome to our cutting-edge postal application, where sending and receiving mail has never been more convenient and efficient."
         },
         {
-            image: '/images/waitress3.png',
+            image: '/images/waitress2.png',
             title: "Second Slide Title",
             description: "Welcome to our cutting-edge postal application, where sending and receiving mail has never been more convenient and efficient."
         },
@@ -30,7 +30,7 @@ const SidePanel = ({ setMode, mode }) => {
             description: "Welcome to our cutting-edge postal application, where sending and receiving mail has never been more convenient and efficient."
         },
         {
-            image: '/images/waitress3.png',
+            image: '/images/waitress4.png',
             title: "Fourth Slide Title",
             description: "Welcome to our cutting-edge postal application, where sending and receiving mail has never been more convenient and efficient."
         }

@@ -78,7 +78,7 @@ const Setting = () => {
         <Box sx={{
           flexGrow: 1,
           width: sidebarOpen ? 'calc(100% - 40px)' : '100%',
-          pt: { xs:2, sm: 3 },
+          pt: { xs: 2, sm: 3 },
           overflowY: 'auto',
           pl: { xs: 2, sm: 3 },
           pb: { xs: 2, sm: 4 },

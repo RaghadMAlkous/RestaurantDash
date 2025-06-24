@@ -3,7 +3,7 @@ import { Box, Typography, Stack, Button, useTheme, TextField } from '@mui/materi
 import AddIcon from '@mui/icons-material/Add';
 import { useNavigate } from 'react-router-dom';
 
-const Budget= ({ currentStepIndex = 0, onNext, onBack }) => {
+const Budget = ({ currentStepIndex = 0, onNext, onBack }) => {
     const theme = useTheme();
     const navigate = useNavigate();
 
@@ -49,7 +49,7 @@ const Budget= ({ currentStepIndex = 0, onNext, onBack }) => {
                 {/* Expansion Plans Through Cloud Kitchen (No of Branches) Input */}
                 <InputField label="Expansion Plans Through Cloud Kitchen (No of Branches)" placeholder="200" theme={theme} />
 
-     
+
 
                 {/* Next Button */}
 

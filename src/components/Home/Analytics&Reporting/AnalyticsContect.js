@@ -22,25 +22,25 @@ const AnalyticsPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
 
-const dailyData = [
-  { date: '10:00', visitors: 1500, conversions: 300 },
-  { date: '11:00', visitors: 1800, conversions: 320 },
-];
+  const dailyData = [
+    { date: '10:00', visitors: 1500, conversions: 300 },
+    { date: '11:00', visitors: 1800, conversions: 320 },
+  ];
 
-const weeklyData = [
-  { label: 'Week 1', visitors: 1500, conversions: 200 },
-  { label: 'Week 2', visitors: 2300, conversions: 400 },
-];
+  const weeklyData = [
+    { label: 'Week 1', visitors: 1500, conversions: 200 },
+    { label: 'Week 2', visitors: 2300, conversions: 400 },
+  ];
 
-const monthlyData = [
-  { label: 'Jan', visitors: 15000, conversions: 3000 },
-  { label: 'Feb', visitors: 18000, conversions: 4000 },
-];
+  const monthlyData = [
+    { label: 'Jan', visitors: 15000, conversions: 3000 },
+    { label: 'Feb', visitors: 18000, conversions: 4000 },
+  ];
 
-const yearlyData = [
-  { label: '2024', visitors: 25000, conversions: 7000 },
-  { label: '2025', visitors: 38000, conversions: 12000 },
-];
+  const yearlyData = [
+    { label: '2024', visitors: 25000, conversions: 7000 },
+    { label: '2025', visitors: 38000, conversions: 12000 },
+  ];
 
 
   const getData = () => {
@@ -94,11 +94,11 @@ const yearlyData = [
   }, [theme.breakpoints.values.md]);
 
   return (
-   <Box
-  p={{ xs: 1, sm: 2 }}
-  maxWidth="100%"
-  overflowX="hidden"
->
+    <Box
+      p={{ xs: 1, sm: 2 }}
+      maxWidth="100%"
+      overflowX="hidden"
+    >
       {/* Header Buttons */}
       <Box
         display="flex"
