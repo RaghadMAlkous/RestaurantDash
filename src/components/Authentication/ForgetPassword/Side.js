@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Typography, Stack, Button ,useTheme } from '@mui/material';
+import { Box, Typography, Stack, Button, useTheme } from '@mui/material';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 
@@ -27,7 +27,7 @@ const steps = [
 ];
 
 const Side = ({ currentStepIndex, onNext, onBack }) => {
-    const theme = useTheme();
+  const theme = useTheme();
   return (
     <Box
       sx={{
@@ -46,7 +46,7 @@ const Side = ({ currentStepIndex, onNext, onBack }) => {
         Instructions for secure password modification. Follow simple steps for password change.
       </Typography>
 
-      <Stack spacing={6} position="relative" sx={{ ml: 3 }}>
+      <Stack spacing={6} position="relative" sx={{ ml: {xs:-1,md:2.1} }}>
         {steps.map((step, index) => (
           <Box key={index} display="flex" alignItems="flex-start" gap={2} position="relative">
             {index !== steps.length - 1 && (
@@ -109,7 +109,7 @@ const Side = ({ currentStepIndex, onNext, onBack }) => {
               </Box>
             </Box>
 
-            <Box>
+            <Box >
               <Typography variant="subtitle1" sx={{ fontSize: '16px', fontWeight: 600 }}>
                 {step.title}
               </Typography>
@@ -121,13 +121,11 @@ const Side = ({ currentStepIndex, onNext, onBack }) => {
         ))}
       </Stack>
 
-      {/* ... (بقية محتوى الـ Side كما هو بدون تغيير) ... */}
-
       {/* أزرار التنقل */}
       <Box
         sx={{
           position: 'absolute',
-          bottom: 2,
+          bottom: {sm:31 , md:2},
           left: '50%',
           transform: 'translateX(-50%)',
           width: '90%',
@@ -152,7 +150,7 @@ const Side = ({ currentStepIndex, onNext, onBack }) => {
             textTransform: 'none',
             '&:hover': {
               backgroundColor: 'transparent',
-              color:  theme.palette.primary.main
+              color: theme.palette.primary.main
             }
           }}
         >
@@ -172,7 +170,7 @@ const Side = ({ currentStepIndex, onNext, onBack }) => {
             textTransform: 'none',
             '&:hover': {
               backgroundColor: 'transparent',
-              color:  theme.palette.primary.main,
+              color: theme.palette.primary.main,
               transition: 'all 0.4s ease'
             }
           }}

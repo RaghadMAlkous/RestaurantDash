@@ -12,9 +12,6 @@ import {
     Button,
     Chip
 } from '@mui/material';
-// import LocalShippingIcon from '@mui/icons-material/LocalShipping';
-// import InventoryIcon from '@mui/icons-material/Inventory';
-// import AssignmentIcon from '@mui/icons-material/Assignment';
 
 const RecentActivity = () => {
     // Sample data

@@ -16,7 +16,7 @@ const theme = createTheme({
   },
   palette: {
     primary: {
-      main: '#FF914D', // ← اللون الأساسي الجديد
+      main: '#FF914D', 
       hover: '#e57f3f'
     },
 

@@ -1,15 +1,66 @@
-import React from 'react';
-import { Box, Typography, Stack, Button, useTheme, TextField } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import {
+    Box,
+    Typography,
+    Stack,
+    Button,
+    useTheme,
+    TextField,
+    Modal,
+} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { useNavigate } from 'react-router-dom';
 
-const Equipment = ({ currentStepIndex = 0, onNext, onBack }) => {
+const Equipment = ({ formData, updateFormData, onNext, onBack }) => {
     const theme = useTheme();
     const navigate = useNavigate();
 
-    const handleNext = () => {
-        if (onNext) onNext();
-        else navigate('/dashboard');
+    const [equipment, setEquipment] = useState(formData.equipment || {
+        oven: '',
+        grill: '',
+        freezer: '',
+    });
+
+    const [errors, setErrors] = useState({});
+    const [modalOpen, setModalOpen] = useState(false);
+    const [newEquipment, setNewEquipment] = useState({ name: '', quantity: '' });
+
+    useEffect(() => {
+        updateFormData({ equipment });
+    }, [equipment]);
+
+    const handleInputChange = (key, value) => {
+        setEquipment(prev => ({ ...prev, [key]: value }));
+    };
+
+    const validateFields = () => {
+        const newErrors = {};
+        Object.entries(equipment).forEach(([key, value]) => {
+            if (!value || isNaN(value) || Number(value) < 0) {
+                newErrors[key] = `${key} must be a positive number`;
+            }
+        });
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const handleNextClick = () => {
+        if (validateFields()) {
+            if (onNext) onNext();
+            else navigate('/dashboard');
+        }
+    };
+
+    const handleAddEquipment = () => {
+        if (!newEquipment.name.trim() || !newEquipment.quantity || isNaN(newEquipment.quantity)) {
+            return;
+        }
+        setEquipment(prev => ({
+            ...prev,
+            [newEquipment.name.toLowerCase()]: newEquipment.quantity,
+        }));
+        setNewEquipment({ name: '', quantity: '' });
+        setModalOpen(false);
     };
 
     return (
@@ -27,30 +78,29 @@ const Equipment = ({ currentStepIndex = 0, onNext, onBack }) => {
                 position: 'relative',
             }}
         >
-            <Stack spacing={2.5}>
+            <Stack spacing={1}>
                 <Typography fontWeight={700} sx={{ fontSize: { xs: '1.8rem', sm: '2rem', md: '2.2rem' } }}>
                     Equipment
                 </Typography>
 
                 <Box sx={{ width: '70%' }}>
-                    <Typography
-                        fontSize="16px"
-                        color="text.secondary"
-                        fontWeight={500}
-                        sx={{ pb: 1 }}
-                    >
+                    <Typography fontSize="16px" color="text.secondary" fontWeight={500}>
                         Enter your kitchen equipment details to complete your restaurant registration.
                     </Typography>
                 </Box>
 
-                {/* Oven Input */}
-                <InputField label="Oven" placeholder="5" theme={theme} />
-
-                {/* Grill Input */}
-                <InputField label="Grill" placeholder="20" theme={theme} />
-
-                {/* Refrigerators Input */}
-                <InputField label="Refrigerators" placeholder="200" theme={theme} />
+                {/* Dynamic Equipment Fields */}
+                {Object.keys(equipment).map((key) => (
+                    <InputField
+                        key={key}
+                        label={key.charAt(0).toUpperCase() + key.slice(1)}
+                        placeholder="0"
+                        theme={theme}
+                        value={equipment[key]}
+                        onChange={(val) => handleInputChange(key, val)}
+                        error={errors[key]}
+                    />
+                ))}
 
                 {/* Add More Equipment Button */}
                 <Box>
@@ -65,23 +115,20 @@ const Equipment = ({ currentStepIndex = 0, onNext, onBack }) => {
                             borderRadius: '50px',
                             textTransform: 'none',
                             color: theme.palette.primary.main,
-                            '&:hover': {
-                                backgroundColor: 'transparent',
-                            }
+                            '&:hover': { backgroundColor: 'transparent' }
                         }}
-                        onClick={() => console.log('Add More Equipment')}
+                        onClick={() => setModalOpen(true)}
                     >
                         Add More
                     </Button>
                 </Box>
 
                 {/* Next Button */}
-
-                <Box sx={{ pt: 2 }}>
+                <Box>
                     <Button
                         variant="contained"
                         fullWidth
-                        onClick={onNext}
+                        onClick={handleNextClick}
                         sx={{
                             fontFamily: 'PlusJakartaSans',
                             fontWeight: 600,
@@ -91,15 +138,12 @@ const Equipment = ({ currentStepIndex = 0, onNext, onBack }) => {
                             textTransform: 'none',
                             color: 'white',
                             backgroundColor: theme.palette.primary.main,
-                            '&:hover': {
-                                backgroundColor: theme.palette.primary.hover,
-                            },
+                            '&:hover': { backgroundColor: theme.palette.primary.hover },
                         }}
                     >
                         Next
                     </Button>
 
-                    {/* زر Back تحت زر Next */}
                     <Button
                         variant="outlined"
                         fullWidth
@@ -112,7 +156,7 @@ const Equipment = ({ currentStepIndex = 0, onNext, onBack }) => {
                             height: { xs: '45px', sm: '52px' },
                             borderRadius: '50px',
                             textTransform: 'none',
-                            display: { xs: 'block', sm: 'block', md: 'none' }, // يظهر فقط في xs و sm
+                            display: { xs: 'block', sm: 'block', md: 'none' },
                             borderColor: theme.palette.primary.main,
                             color: theme.palette.primary.main,
                             '&:hover': {
@@ -124,14 +168,61 @@ const Equipment = ({ currentStepIndex = 0, onNext, onBack }) => {
                         Back
                     </Button>
                 </Box>
-
             </Stack>
+
+            {/* Modal for Adding Equipment */}
+            <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
+                <Box
+                    sx={{
+                        position: 'absolute',
+                        top: '50%',
+                        left: '50%',
+                        transform: 'translate(-50%, -50%)',
+                        width: 400,
+                        bgcolor: 'background.paper',
+                        borderRadius: 2,
+                        boxShadow: 24,
+                        p: 4,
+                    }}
+                >
+                    <Typography variant="h6" sx={{ mb: 2 }}>
+                        Add New Equipment
+                    </Typography>
+                    <TextField
+                        fullWidth
+                        label="Equipment Name"
+                        value={newEquipment.name}
+                        onChange={(e) => setNewEquipment({ ...newEquipment, name: e.target.value })}
+                        sx={{ mb: 2 }}
+                    />
+                    <TextField
+                        fullWidth
+                        label="Quantity"
+                        type="number"
+                        value={newEquipment.quantity}
+                        onChange={(e) => setNewEquipment({ ...newEquipment, quantity: e.target.value })}
+                        sx={{ mb: 2 }}
+                    />
+                    <Button
+                        variant="contained"
+                        fullWidth
+                        onClick={handleAddEquipment}
+                        sx={{
+                            color: '#fff',
+                            fontWeight: 600,
+                            borderRadius: '50px',
+                            textTransform: 'none',
+                        }}
+                    >
+                        Add
+                    </Button>
+                </Box>
+            </Modal>
         </Box>
     );
 };
 
-// مكون فرعي لتقليل التكرار في الحقول
-const InputField = ({ label, placeholder, theme }) => (
+const InputField = ({ label, placeholder, theme, value, onChange, error }) => (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <Typography variant="body2" sx={{ fontWeight: 500, fontSize: '16px', color: 'black' }}>
             {label}
@@ -140,6 +231,10 @@ const InputField = ({ label, placeholder, theme }) => (
             placeholder={placeholder}
             variant="outlined"
             fullWidth
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            error={!!error}
+            helperText={error || ' '}
             sx={{
                 '& input': { fontWeight: 500, fontSize: '15px' },
                 '& input::placeholder': { color: '#969BA7' },

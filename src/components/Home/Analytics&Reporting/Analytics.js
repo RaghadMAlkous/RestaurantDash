@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Box, useTheme, useMediaQuery, Skeleton } from '@mui/material';
+import { Box, useTheme, useMediaQuery } from '@mui/material';
 import KitchPlusAppBar from '../AppBar';
 import Sidebar from '../SideHome';
 import AnalyticsContect from './AnalyticsContect';
@@ -15,11 +15,11 @@ const AnalyticsPage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
 
-  // محاكاة التحقق من المنتجات
+ 
   useEffect(() => {
     const checkProducts = async () => {
       setIsLoading(true);
-      const productsExist = await checkIfProductsExist(); // استبدل بمنطقك
+      const productsExist = await checkIfProductsExist();
       setHasProducts(productsExist);
       setIsLoading(false);
     };
@@ -28,7 +28,7 @@ const AnalyticsPage = () => {
   }, []);
 
   const checkIfProductsExist = async () => {
-    return new Promise((resolve) => setTimeout(() => resolve(true), 1500)); // محاكاة تأخير
+    return new Promise((resolve) => setTimeout(() => resolve(true), 1500));
   };
 
   useEffect(() => {
@@ -57,8 +57,6 @@ const AnalyticsPage = () => {
     setSidebarOpen(!sidebarOpen);
   };
   return (
-
-
     <Box sx={{ display: 'flex', height: '100vh', backgroundColor: '#F6F6F6', overflow: 'hidden' }}>
       <Sidebar open={sidebarOpen} onClose={handleDrawerToggle} isMobile={isMobile} drawerWidth={drawerWidth} />
 
@@ -94,15 +92,9 @@ const AnalyticsPage = () => {
             duration: theme.transitions.duration.leavingScreen,
           }),
         }}>
-          {isLoading ? (
-            <>
-              <Skeleton variant="rectangular" height={50} sx={{ mb: 2 }} />
-              <Skeleton variant="rectangular" height={200} sx={{ mb: 2 }} />
-              <Skeleton variant="rectangular" height={300} sx={{ mb: 2 }} />
-            </>
-          ) : (
+    
             <AnalyticsContect />
-          )}
+          
         </Box>
       </Box>
     </Box>

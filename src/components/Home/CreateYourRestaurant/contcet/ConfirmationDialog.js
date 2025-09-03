@@ -9,10 +9,10 @@ import {
     Box,
     Typography,
     useTheme,
-    Divider
+    CircularProgress
 } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-const ConfirmationDialog = ({ open, onClose, onConfirm }) => {
+const ConfirmationDialog = ({ open, onClose, onConfirm, loading }) => {
+
     const theme = useTheme();
     return (
         <Dialog
@@ -24,7 +24,7 @@ const ConfirmationDialog = ({ open, onClose, onConfirm }) => {
             PaperProps={{
                 sx: {
                     width: '525px',
-                    height: '300px',
+                    height: '350px',
                     maxWidth: '100%',
                     maxHeight: '100%',
                     borderRadius: '12px',
@@ -69,7 +69,7 @@ const ConfirmationDialog = ({ open, onClose, onConfirm }) => {
                             zIndex: 0,
                         }} />
 
-                        {/* الدائرة الأمامية مع الأيقونة */}
+                       
                         <Box sx={{
                             width: 80,
                             height: 80,
@@ -92,7 +92,6 @@ const ConfirmationDialog = ({ open, onClose, onConfirm }) => {
                         </Box>
                     </Box>
 
-                    {/* العنوان بجانب الدائرة */}
                     <DialogTitle sx={{ p: 0 }}>
                         <Typography
                             variant="h4"
@@ -115,7 +114,7 @@ const ConfirmationDialog = ({ open, onClose, onConfirm }) => {
                         fontWeight: 500,
                         color: theme.palette.text.secondary
                     }}>
-                        Congratulations! you have registered your restaurant successfully on our platform
+                        Congratulations! you well register your restaurant successfully on our platform
                     </DialogContentText>
                 </DialogContent>
 
@@ -128,7 +127,7 @@ const ConfirmationDialog = ({ open, onClose, onConfirm }) => {
                         gap: 2,
                     }}
                 >
-                    {/* الزر الأول - Filled */}
+               
                     <Button
                         variant="contained"
                         fullWidth
@@ -146,9 +145,34 @@ const ConfirmationDialog = ({ open, onClose, onConfirm }) => {
                             },
                         }}
                     >
-                        Done
+                        Censel
                     </Button>
 
+                    {/* الزر الأول - Filled */}
+                    <Button
+                        variant="contained"
+                        fullWidth
+                        onClick={onConfirm}
+                        disabled={loading} 
+                        sx={{
+                            fontWeight: 600,
+                            fontSize: '16px',
+                            height: '48px',
+                            borderRadius: '50px',
+                            textTransform: 'none',
+                            color: 'white',
+                            backgroundColor: theme.palette.primary.main,
+                            '&:hover': {
+                                backgroundColor: theme.palette.primary.dark,
+                            },
+                        }}
+                    >
+                        {loading ? (
+                            <CircularProgress size={24} sx={{ color: 'white' }} />
+                        ) : (
+                            'Submit'
+                        )}
+                    </Button>
                 </DialogActions>
             </Box>
         </Dialog>

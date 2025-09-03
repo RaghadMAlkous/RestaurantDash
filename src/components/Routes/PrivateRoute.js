@@ -5,7 +5,6 @@ const PrivateRoute = ({ children }) => {
   const token = localStorage.getItem('token');
 
   if (!token) {
-    // لو مافي توكن، نعيد التوجيه للصفحة تسجيل الدخول
     return <Navigate to="/login" replace />;
   }
 

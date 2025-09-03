@@ -6,11 +6,11 @@ const steps = [
   { title: 'Basic Information', icon: '/images/createProfile/BasicInf.png' },
   { title: 'Contact Information', icon: '/images/createProfile/ContactInf.png' },
   { title: 'Business Hours', icon: '/images/createProfile/BusinessHours.png' },
-  { title: 'Menu Upload', icon: '/images/createProfile/MenuUpload.png' },
+  // { title: 'Menu Upload', icon: '/images/createProfile/MenuUpload.png' },
   { title: 'Available Equipment', icon: '/images/createProfile/equipment.png' },
   { title: 'Operational Capacity', icon: '/images/icons/rocket.png' },
   { title: 'Type of Restaurant', icon: '/images/createProfile/TypeOfRestaurant.png' },
-  { title: 'Upload Photos', icon: '/images/createProfile/UploadPhotos.png' },
+  // { title: 'Upload Photos', icon: '/images/createProfile/UploadPhotos.png' },
   { title: 'Submit & Confirmation', icon: '/images/createProfile/Confirmation.png' },
 ];
 

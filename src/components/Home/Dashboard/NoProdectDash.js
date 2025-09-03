@@ -68,7 +68,7 @@ const NoProdectDash = () => {
                             fontSize: { xs: '14px', md: '18px' },
                             mb: 2,
                             color: '#5F6868',
-                            whiteSpace: 'pre-line' // هذا يسمح بكسر السطر عند المسافات
+                            whiteSpace: 'pre-line' //  يسمح بكسر السطر عند المسافات
                         }}
                     >
                         <Box component="span" sx={{ fontWeight: 600, fontSize: '18px' }}>Sorry!</Box>{' '}

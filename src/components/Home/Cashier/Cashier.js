@@ -8,27 +8,25 @@ const drawerWidth = 230;
 const Cashier = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
-  const [hasProducts, setHasProducts] = useState(false); // حالة لتتبع وجود المنتجات
+  const [hasProducts, setHasProducts] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(!isMobile);
 
-  // محاكاة للتحقق من وجود المنتجات (استبدل هذا بمنطقك الفعلي)
+
   useEffect(() => {
-    // هنا يجب استبدال هذا بمنطق فعلي للتحقق من وجود المنتجات
-    // مثلاً استدعاء API أو التحقق من state
+
     const checkProducts = async () => {
-      // محاكاة لاستدعاء API
-      const productsExist = await checkIfProductsExist(); // استبدل هذه الدالة بمنطقك الفعلي
+
+      const productsExist = await checkIfProductsExist();
       setHasProducts(productsExist);
     };
 
     checkProducts();
   }, []);
 
-  // دالة مساعدة لمحاكاة التحقق من المنتجات (استبدلها بمنطقك الفعلي)
+
   const checkIfProductsExist = async () => {
-    // محاكاة - يمكن أن يكون هذا استدعاء لـ API أو تحقق من state
-    //  return true;
-    return false; // غير هذه القيمة حسب منطقك
+
+    return false;
   };
 
   useEffect(() => {
@@ -62,7 +60,7 @@ const Cashier = () => {
     <Box sx={{
       display: 'flex',
       height: '100vh',
-      backgroundColor:'#F6F6F6',
+      backgroundColor: '#F6F6F6',
       overflow: 'hidden',
     }}>
       <Sidebar

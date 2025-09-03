@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Box, useTheme, useMediaQuery } from '@mui/material';
 import KitchPlusAppBar from '../AppBar';
 import Sidebar from '../SideHome';
-import AccountSettings from './AccountSettings';
+import AccountSettings from './AccountProfile';
 
 const drawerWidth = 230;
 

@@ -13,7 +13,7 @@ const Congratulations = ({ emailOrPhone, setEmailOrPhone }) => {
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                overflow: 'auto',
+                // overflow: 'auto',
                 scrollbarWidth: 'none',
                 '&::-webkit-scrollbar': {
                     display: 'none',

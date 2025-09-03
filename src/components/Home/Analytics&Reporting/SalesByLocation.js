@@ -22,9 +22,9 @@ const SalesByLocation = ({ data }) => {
       p: { xs: 1, sm: 2 },
       borderRadius: '12px',
       boxShadow: '0px 1px 3px rgba(0, 0, 0, 0.1)',
-      height: '95%', // إضافة هذه السطر
-      display: 'flex', // إضافة
-      flexDirection: 'column' // إضافة
+      height: '95%', 
+      display: 'flex',
+      flexDirection: 'column' 
     }}>
       <Box sx={{ 
         display: 'flex', 
@@ -56,7 +56,7 @@ const SalesByLocation = ({ data }) => {
       </Box>
       
       <List dense sx={{ 
-        flexGrow: 1, // إضافة هذه السطر
+        flexGrow: 1, 
         overflowY: 'auto',
         '&::-webkit-scrollbar': {
           display: 'none'

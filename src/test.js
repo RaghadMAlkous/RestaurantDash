@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { useTheme } from '@mui/material/styles';
 import { Box, Typography } from '@mui/material';
 
-const Test = () => { // لاحظ الحرف الكبير في بداية الاسم
-  const navigate = useNavigate(); // صحيح الآن لأنها داخل مكون React
-  const theme = useTheme(); // تعريف theme باستخدام useTheme
+const Test = () => { 
+  const navigate = useNavigate(); 
+  const theme = useTheme(); 
 
   const handleClick = () => {
     navigate('/dashboard');

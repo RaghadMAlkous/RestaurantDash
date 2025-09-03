@@ -8,7 +8,6 @@ const steps = [
   { title: 'Required Equipments', icon: '/images/createProfile/equipment.png'},
   { title: 'Visual Identity', icon: '/images/createProfile/Vector.png' },
   { title: 'Budget & Expansion', icon: '/images/createProfile/Expansion.png' },
-  { title: 'Additional Support', icon: '/images/createProfile/hand.png' },
   { title: 'Additional Notes & Concerns', icon: '/images/createProfile/Group.png' },
   { title: 'Submit & Confirmation', icon: '/images/createProfile/Confirmation.png' },
 ];

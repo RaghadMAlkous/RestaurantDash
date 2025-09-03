@@ -2,7 +2,6 @@
   margin: 0;
   padding: 0;
   text-align: center;
-  /* background-color: #9aa0b8; */
 }
 
 body,
@@ -122,4 +121,27 @@ html,
   font-weight: 400;
 }
 
+@font-face {
+  font-family: Hind Siliguri;
+  src: url('/public/fonts/Hind Siliguri/HindSiliguri-Bold.ttf');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: Hind Siliguri;
+  src: url('/public/fonts/Hind Siliguri/HindSiliguri-Medium.ttf');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: Hind Siliguri;
+  src: url('/public/fonts/Hind Siliguri/HindSiliguri-SemiBold.ttf');
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: Hind Siliguri;
+  src: url('/public/fonts/Hind Siliguri/HindSiliguri-Regular.ttf');
+  font-weight: 400;
+}
 /* === CUSTOM FONTS === */

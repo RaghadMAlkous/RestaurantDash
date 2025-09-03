@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Box, useTheme, useMediaQuery } from '@mui/material';
 import KitchPlusAppBar from '../AppBar';
 import Sidebar from '../SideHome';
-import ProductEntry from './ProductEntry';
-import TableView from './TableView';
+import ProductEntry from './contect/ProductEntry';
+import TableView from './contect/TableView';
 
 const drawerWidth = 230;
 
@@ -53,9 +53,9 @@ const Inventory = () => {
       status: newProduct.consumptionStatus ? 'Published' : 'Draft',
       expiration: newProduct.expirationDate
         ? `${Math.ceil(
-            (new Date(newProduct.expirationDate) - new Date()) /
-              (1000 * 60 * 60 * 24)
-          )} Days Left`
+          (new Date(newProduct.expirationDate) - new Date()) /
+          (1000 * 60 * 60 * 24)
+        )} Days Left`
         : 'N/A',
     };
 

@@ -1,19 +1,61 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     Box,
     Typography,
     Stack,
     Button,
     useTheme,
-    TextField,
     RadioGroup,
     FormControlLabel,
-    Radio
+    Radio,
+    Typography as MuiTypography
 } from '@mui/material';
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 
-const VisualIdentity = ({ currentStepIndex = 0, onNext, onBack }) => {
+const VisualIdentity = ({ currentStepIndex = 0, onNext, onBack, formData, updateFormData }) => {
     const theme = useTheme();
+    const [errors, setErrors] = useState({});
+
+    // تأكد من وجود قيمة افتراضية
+    useEffect(() => {
+        if (!formData.visualIdentity) {
+            updateFormData({ visualIdentity: 'no' });
+        }
+    }, [formData.visualIdentity, updateFormData]);
+
+    const handleVisualIdentityChange = (e) => {
+        updateFormData({ visualIdentity: e.target.value });
+    };
+
+    const handleFileChange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            updateFormData({ logo: file });
+        }
+
+    };
+
+    const validate = () => {
+        let tempErrors = {};
+
+        if (!formData.visualIdentity || (formData.visualIdentity !== 'yes' && formData.visualIdentity !== 'no')) {
+            tempErrors.visualIdentity = 'Please select Yes or No';
+        }
+
+        /*
+        if (!formData.logo) {
+            tempErrors.logo = 'Please upload a logo or color scheme image';
+        }
+        */
+
+        setErrors(tempErrors);
+        return Object.keys(tempErrors).length === 0;
+    };
+
+    const handleNext = () => {
+        if (validate()) {
+            onNext();
+        }
+    };
 
     return (
         <Box
@@ -54,23 +96,26 @@ const VisualIdentity = ({ currentStepIndex = 0, onNext, onBack }) => {
                     </Typography>
                 </Box>
 
-
-                <Box sx={{}}>
+                <Box>
                     <Typography
                         variant="body2"
                         sx={{ fontWeight: 500, fontSize: '16px', mb: 1, mt: 2, color: '#191635' }}
                     >
                         Visual Identity
                     </Typography>
-                    <RadioGroup row name="additionalFacilities">
+                    <RadioGroup
+                        row
+                        name="visualIdentity"
+                        value={formData.visualIdentity || ''}
+                        onChange={handleVisualIdentityChange}
+                    >
                         <FormControlLabel
                             value="yes"
                             control={
                                 <Radio
                                     sx={{
-
-                                        color: 'rgba(150, 155, 167, 0.6)', // شفافية اللون
-                                        transform: 'scale(0.85)',          // تقليل حجم الزر لتقليل "سُمك الحواف"
+                                        color: 'rgba(150, 155, 167, 0.6)',
+                                        transform: 'scale(0.85)',
                                         '&.Mui-checked': {
                                             color: theme.palette.primary.main
                                         }
@@ -96,31 +141,34 @@ const VisualIdentity = ({ currentStepIndex = 0, onNext, onBack }) => {
                             label="No"
                         />
                     </RadioGroup>
+                    {errors.visualIdentity && (
+                        <MuiTypography color="error" variant="caption" sx={{ mt: 0.5 }}>
+                            {errors.visualIdentity}
+                        </MuiTypography>
+                    )}
                 </Box>
 
-                {/* OR Separator */}
+                {/* Upload Logo / Color Scheme */}
                 <Box>
-                   
                     <Typography
                         sx={{
                             fontWeight: 500,
                             fontSize: '16px',
                             color: 'black',
-                            mb:2 ,
-                            pl: 1, // padding left (اختياري)
+                            mb: 2,
+                            pl: 1,
                         }}
                     >
                         Upload Logo / Color Scheme If Any
                     </Typography>
 
-                    {/* Upload Menu Picture */}
                     <Box
                         component="label"
                         htmlFor="upload-image"
                         sx={{
-                            border: '2px dashed #ccc',
+                            border: errors.logo_path ? '2px solid red' : '2px dashed #ccc',
                             borderRadius: '10px',
-                            height: '100px',
+                            height: '150px',
                             display: 'flex',
                             justifyContent: 'center',
                             alignItems: 'center',
@@ -137,19 +185,28 @@ const VisualIdentity = ({ currentStepIndex = 0, onNext, onBack }) => {
                             }
                         }}
                     >
-                        Upload Picture
-                        <input id="upload-image" type="file" accept="image/*" hidden />
+                        {formData.logo ? (formData.logo.name || 'Uploaded Image') : 'Upload Picture'}
+                        <input
+                            id="upload-image"
+                            type="file"
+                            accept="image/*"
+                            hidden
+                            onChange={handleFileChange}
+                        />
                     </Box>
+                    {errors.logo && (
+                        <MuiTypography color="error" variant="caption" sx={{ mt: 0.5 }}>
+                            {errors.logo}
+                        </MuiTypography>
+                    )}
                 </Box>
 
-
-                {/* Buttons: Back and Next */}
-
+                {/* Buttons */}
                 <Box sx={{ pt: 2 }}>
                     <Button
                         variant="contained"
                         fullWidth
-                        onClick={onNext}
+                        onClick={handleNext}
                         sx={{
                             fontFamily: 'PlusJakartaSans',
                             fontWeight: 600,
@@ -167,7 +224,6 @@ const VisualIdentity = ({ currentStepIndex = 0, onNext, onBack }) => {
                         Next
                     </Button>
 
-                    {/* زر Back تحت زر Next */}
                     <Button
                         variant="outlined"
                         fullWidth
@@ -180,7 +236,7 @@ const VisualIdentity = ({ currentStepIndex = 0, onNext, onBack }) => {
                             height: { xs: '45px', sm: '52px' },
                             borderRadius: '50px',
                             textTransform: 'none',
-                            display: { xs: 'block', sm: 'block', md: 'none' }, // يظهر فقط في xs و sm
+                            display: { xs: 'block', sm: 'block', md: 'none' },
                             borderColor: theme.palette.primary.main,
                             color: theme.palette.primary.main,
                             '&:hover': {
@@ -192,7 +248,6 @@ const VisualIdentity = ({ currentStepIndex = 0, onNext, onBack }) => {
                         Back
                     </Button>
                 </Box>
-
             </Stack>
         </Box>
     );

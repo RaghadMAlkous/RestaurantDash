@@ -2,11 +2,10 @@ import React from 'react';
 import { Navigate } from 'react-router-dom';
 
 const PublicRoute = ({ children }) => {
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem('token'); 
 
   if (token) {
-    // لو فيه توكن، نعيد التوجيه للداشبورد
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/restaurant" replace />;
   }
 
   return children;

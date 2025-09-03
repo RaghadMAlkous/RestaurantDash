@@ -10,39 +10,28 @@ import {
   useTheme,
   Typography
 } from '@mui/material';
-import {
-  DashboardRounded as DashboardIcon,
-  PointOfSale as CashierIcon,
-  AllInbox as SupplierIcon,
-  Store as InventoryIcon,
-  School as TrainingIcon,
-  AutoGraph as AnalyticsIcon,
-  Restaurant as RestaurantIcon,
-  CountertopsTwoTone as HostKitchenIcon,
-  Queue as CreateKitchenIcon,
-  Settings as SettingsIcon,
-  Logout as LogoutIcon
-} from '@mui/icons-material';
+import DashboardIcon from '@mui/icons-material/DashboardRounded';
+import AnalyticsIcon from '@mui/icons-material/AutoGraph';
+import RestaurantIcon from '@mui/icons-material/Restaurant';
+import Employ from '@mui/icons-material/CountertopsTwoTone';
+import CreateKitchenIcon from '@mui/icons-material/Queue';
+import LogoutIcon from '@mui/icons-material/Logout';
+import CategoryIcon from '@mui/icons-material/Category';
+import authService from '../../services/authService';
 
-import authService from '../../services/authService'; // تأكد من المسار الصحيح
 
 const menuItems = [
-  { text: 'Dashboard', icon: <DashboardIcon />, path: '/dashboard' },
-  { text: 'Cashier', icon: <CashierIcon />, path: '/cashier' },
-  { text: 'Supplier', icon: <SupplierIcon />, path: '/supplier' },
-  { text: 'Inventory', icon: <InventoryIcon />, path: '/inventory' },
-  { text: 'Training', icon: <TrainingIcon />, path: '/training' },
-  { text: 'Analytics & Reporting', icon: <AnalyticsIcon />, path: '/analytics' },
+  { text: 'Order & Occupancy', icon: <DashboardIcon />, path: '/dashboard' },
+  { text: 'Tabels & Reservations', icon: <AnalyticsIcon />, path: '/analytics' },
   { text: 'Restaurant Profile', icon: <RestaurantIcon />, path: '/profile' },
-  // { text: 'Host Kitchen', icon: <HostKitchenIcon />, path: '/host-kitchen' },
+  { text: 'Employ', icon: <Employ />, path: '/employ' },
   { text: 'Create Kitchen', icon: <CreateKitchenIcon />, path: '/create-kitchen' },
+  { text: 'Catigores & Meals', icon: <CategoryIcon />, path: '/categori-meal' },
 ];
 
 const bottomItems = [
-  { text: 'Settings', icon: <SettingsIcon />, path: '/settings' },
   { text: 'Log Out', icon: <LogoutIcon />, path: '/login' },
 ];
-
 const Sidebar = ({ open, onClose, isMobile, drawerWidth }) => {
   const theme = useTheme();
   const navigate = useNavigate();
@@ -175,7 +164,6 @@ const Sidebar = ({ open, onClose, isMobile, drawerWidth }) => {
           overflowY: 'auto',
           scrollbarWidth: 'none',
           '&::-webkit-scrollbar': { display: 'none' },
-          py: 1,
         }}
       >
         <List>{renderListItems(menuItems)}</List>

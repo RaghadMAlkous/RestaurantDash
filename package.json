@@ -18,6 +18,8 @@
 
     "@mui/x-date-pickers": "^8.5.2",
 
+    "@react-oauth/google": "^0.12.2",
+
     "@testing-library/dom": "^10.4.0",
 
     "@testing-library/jest-dom": "^6.6.3",
@@ -30,11 +32,17 @@
 
     "date-fns": "^4.1.0",
 
+    "dayjs": "^1.11.13",
+
     "file-saver": "^2.0.5",
+
+    "framer-motion": "^12.23.0",
 
     "jspdf": "^2.5.1",
 
     "jspdf-autotable": "^3.5.23",
+
+    "jwt-decode": "^4.0.0",
 
     "react": "^19.1.0",
 
@@ -105,8 +113,6 @@
   "description": "To make it easy for you to get started with GitLab, here's a list of recommended next steps.",
 
   "main": "restored-file.js",
-
-  "devDependencies": {},
 
   "author": "",
 

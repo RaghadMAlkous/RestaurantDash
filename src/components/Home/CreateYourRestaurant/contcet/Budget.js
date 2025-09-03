@@ -1,15 +1,18 @@
 import React from 'react';
 import { Box, Typography, Stack, Button, useTheme, TextField } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
 import { useNavigate } from 'react-router-dom';
 
-const Budget = ({ currentStepIndex = 0, onNext, onBack }) => {
+const Budget = ({ currentStepIndex = 0, onNext, onBack, formData, updateFormData }) => {
     const theme = useTheme();
     const navigate = useNavigate();
 
     const handleNext = () => {
         if (onNext) onNext();
         else navigate('/dashboard');
+    };
+
+    const handleInputChange = (field) => (e) => {
+        updateFormData({ [field]: e.target.value });
     };
 
     return (
@@ -44,20 +47,29 @@ const Budget = ({ currentStepIndex = 0, onNext, onBack }) => {
                 </Box>
 
                 {/* Estimated Budget Input */}
-                <InputField label="Estimated Budget" placeholder="$4200" theme={theme} />
+                <InputField
+                    label="Estimated Budget"
+                    placeholder="$4200"
+                    theme={theme}
+                    value={formData.estimated_budget || ''}
+                    onChange={handleInputChange('estimated_budget')}
+                />
 
                 {/* Expansion Plans Through Cloud Kitchen (No of Branches) Input */}
-                <InputField label="Expansion Plans Through Cloud Kitchen (No of Branches)" placeholder="200" theme={theme} />
-
-
+                <InputField
+                    label="Expansion Plans Through Cloud Kitchen (No of Branches)"
+                    placeholder="200"
+                    theme={theme}
+                    value={formData.expansion_branches || ''}
+                    onChange={handleInputChange('expansion_branches')}
+                />
 
                 {/* Next Button */}
-
                 <Box sx={{ pt: 2 }}>
                     <Button
                         variant="contained"
                         fullWidth
-                        onClick={onNext}
+                        onClick={handleNext}
                         sx={{
                             fontFamily: 'PlusJakartaSans',
                             fontWeight: 600,
@@ -75,7 +87,6 @@ const Budget = ({ currentStepIndex = 0, onNext, onBack }) => {
                         Next
                     </Button>
 
-                    {/* زر Back تحت زر Next */}
                     <Button
                         variant="outlined"
                         fullWidth
@@ -88,7 +99,7 @@ const Budget = ({ currentStepIndex = 0, onNext, onBack }) => {
                             height: { xs: '45px', sm: '52px' },
                             borderRadius: '50px',
                             textTransform: 'none',
-                            display: { xs: 'block', sm: 'block', md: 'none' }, // يظهر فقط في xs و sm
+                            display: { xs: 'block', sm: 'block', md: 'none' }, 
                             borderColor: theme.palette.primary.main,
                             color: theme.palette.primary.main,
                             '&:hover': {
@@ -100,14 +111,12 @@ const Budget = ({ currentStepIndex = 0, onNext, onBack }) => {
                         Back
                     </Button>
                 </Box>
-
             </Stack>
         </Box>
     );
 };
 
-// مكون فرعي لتقليل التكرار في الحقول
-const InputField = ({ label, placeholder, theme }) => (
+const InputField = ({ label, placeholder, theme, value, onChange }) => (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <Typography variant="body2" sx={{ fontWeight: 500, fontSize: '16px', color: 'black' }}>
             {label}
@@ -116,6 +125,8 @@ const InputField = ({ label, placeholder, theme }) => (
             placeholder={placeholder}
             variant="outlined"
             fullWidth
+            value={value}
+            onChange={onChange}
             sx={{
                 '& input': { fontWeight: 500, fontSize: '15px' },
                 '& input::placeholder': { color: '#969BA7' },
